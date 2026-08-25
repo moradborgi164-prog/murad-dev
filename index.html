@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>murad | Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="loader" id="loader">
+    <div class="loader-inner">
+        <div class="loader-ring"></div>
+        <div class="loader-ring"></div>
+        <div class="loader-ring"></div>
+        <span class="loader-text">murad</span>
+    </div>
+</div>
+
+<canvas id="bg-canvas"></canvas>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-logo">murad<span class="accent">.</span></div>
+    <div class="nav-links">
+        <a href="#home" class="nav-link active" data-section="home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="#about" class="nav-link" data-section="about" data-ar="عني" data-en="About">عني</a>
+        <a href="#skills" class="nav-link" data-section="skills" data-ar="المهارات" data-en="Skills">المهارات</a>
+        <a href="#projects" class="nav-link" data-section="projects" data-ar="المشاريع" data-en="Projects">المشاريع</a>
+        <a href="#contact" class="nav-link" data-section="contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+    </div>
+    <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+            <span>AR</span>/<span>EN</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+        </button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#home" class="mobile-link" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="#about" class="mobile-link" data-ar="عني" data-en="About">عني</a>
+    <a href="#skills" class="mobile-link" data-ar="المهارات" data-en="Skills">المهارات</a>
+    <a href="#projects" class="mobile-link" data-ar="المشاريع" data-en="Projects">المشاريع</a>
+    <a href="#contact" class="mobile-link" data-ar="تواصل" data-en="Contact">تواصل</a>
+</div>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-badge reveal-up">
+            <span class="badge-dot"></span>
+            <span data-ar="متاح للعمل الحر" data-en="Available for Freelance">متاح للعمل الحر</span>
+        </div>
+        <h1 class="hero-title">
+            <span class="reveal-up" style="--delay: 0.1s" data-ar="مرحباً، أنا" data-en="Hello, I'm">مرحباً، أنا</span>
+            <span class="hero-name reveal-up" style="--delay: 0.2s">مراد</span>
+            <span class="hero-role reveal-up" style="--delay: 0.3s">
+                <span class="typed-text" id="typedText"></span>
+                <span class="typed-cursor">|</span>
+            </span>
+        </h1>
+        <p class="hero-desc reveal-up" style="--delay: 0.4s" data-ar="مطور Full Stack يحول الأفكار إلى تجارب رقمية استثنائية. متخصص في بناء أنظمة متكاملة من الواجهة الأمامية إلى البنية التحتية." data-en="Full Stack Developer turning ideas into exceptional digital experiences. Specializing in building complete systems from frontend to infrastructure.">
+            مطور Full Stack يحول الأفكار إلى تجارب رقمية استثنائية.
+            متخصص في بناء أنظمة متكاملة من الواجهة الأمامية إلى البنية التحتية.
+        </p>
+        <div class="hero-actions reveal-up" style="--delay: 0.5s">
+            <a href="#projects" class="btn btn-primary">
+                <span data-ar="استعرض أعمالي" data-en="View My Work">استعرض أعمالي</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-outline">
+                <span data-ar="تواصل معي" data-en="Contact Me">تواصل معي</span>
+            </a>
+        </div>
+        <div class="hero-stats reveal-up" style="--delay: 0.6s">
+            <div class="stat">
+                <span class="stat-num" data-count="10">0</span><span class="stat-plus">+</span>
+                <span class="stat-label" data-ar="مشاريع منجزة" data-en="Projects Completed">مشاريع منجزة</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-num" data-count="6">0</span><span class="stat-plus">+</span>
+                <span class="stat-label" data-ar="سنوات خبرة" data-en="Years Experience">سنوات خبرة</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-num" data-count="8">0</span><span class="stat-plus">+</span>
+                <span class="stat-label" data-ar="تقنيات" data-en="Technologies">تقنيات</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-visual reveal-up" style="--delay: 0.3s">
+        <div class="code-window">
+            <div class="code-header">
+                <div class="code-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <span class="code-filename">developer.ts</span>
+            </div>
+            <pre class="code-body"><code><span class="kw">const</span> <span class="var">developer</span> = {
+  <span class="prop">name</span>: <span class="str">"Murad"</span>,
+  <span class="prop">role</span>: <span class="str">"Full Stack Developer"</span>,
+  <span class="prop">skills</span>: [
+    <span class="str">"C#/.NET"</span>, <span class="str">"Flutter"</span>,
+    <span class="str">"React"</span>, <span class="str">"Python"</span>,
+    <span class="str">"PHP/Laravel"</span>, <span class="str">"Node.js"</span>
+  ],
+  <span class="prop">passion</span>: <span class="str">"Building Solutions"</span>,
+  <span class="fn">buildApp</span>: () => {
+    <span class="kw">return</span> <span class="str">"🚀 Magic"</span>;
+  }
+};</code></pre>
+        </div>
+    </div>
+</section>
+
+<section class="section about" id="about">
+    <div class="container">
+        <div class="section-header reveal-up">
+            <span class="section-tag" data-ar="من أنا" data-en="About Me">من أنا</span>
+            <h2 class="section-title" data-ar="مطوّر <span class='accent'>Full Stack</span> متكامل" data-en="Complete <span class='accent'>Full Stack</span> Developer">مطوّر <span class="accent">Full Stack</span> متكامل</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-text reveal-up" style="--delay: 0.1s">
+                <p data-ar="أنا مطور Full Stack بخبرة تتجاوز 6 سنوات في بناء أنظمة متكاملة تشمل تطبيقات الويب والموبايل والسطح المكتبية. أمتلك خبرة واسعة في بناء أنظمة إنتاجية تعتمد على قواعد البيانات المعقدة والبنية المعمارية النظيفة." data-en="I am a Full Stack Developer with over 6 years of experience building complete systems including web, mobile, and desktop applications. I have extensive experience building production systems based on complex databases and clean architecture.">
+                    أنا مطور Full Stack بخبرة تتجاوز 6 سنوات في بناء أنظمة متكاملة تشمل تطبيقات الويب والموبايل والسطح المكتبية. أمتلك خبرة واسعة في بناء أنظمة إنتاجية تعتمد على قواعد البيانات المعقدة والبنية المعمارية النظيفة.
+                </p>
+                <p data-ar="من إدارة ورش عمل متكاملة إلى منصات SaaS متعددة المستأجرين، أنا أحوّل الأفكار المعقدة إلى حلول عملية تخدم المستخدمين الفعليين." data-en="From managing complete workshop systems to multi-tenant SaaS platforms, I transform complex ideas into practical solutions that serve real users.">
+                    من إدارة ورش عمل متكاملة إلى منصات SaaS متعددة المستأجرين، أنا أحوّل الأفكار المعقدة إلى حلول عملية تخدم المستخدمين الفعليين.
+                </p>
+                <div class="about-highlights">
+                    <div class="highlight">
+                        <div class="highlight-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        </div>
+                        <div>
+                            <strong data-ar="أنظمة متكاملة" data-en="Complete Systems">أنظمة متكاملة</strong>
+                            <span>Desktop, Web & Mobile</span>
+                        </div>
+                    </div>
+                    <div class="highlight">
+                        <div class="highlight-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </div>
+                        <div>
+                            <strong data-ar="أداء عالي" data-en="High Performance">أداء عالي</strong>
+                            <span data-ar="بناء منتجات إنتاجية" data-en="Building Production Products">بناء منتجات إنتاجية</span>
+                        </div>
+                    </div>
+                    <div class="highlight">
+                        <div class="highlight-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </div>
+                        <div>
+                            <strong data-ar="تطوير عربي/إنجليزي" data-en="Arabic/English Development">تطوير عربي/إنجليزي</strong>
+                            <span data-ar="واجهات ثنائية اللغة" data-en="Bilingual Interfaces">واجهات ثنائية اللغة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-card reveal-up" style="--delay: 0.2s">
+                <div class="floating-card">
+                    <div class="card-icon">🏗️</div>
+                    <h3>Desktop Apps</h3>
+                    <p>WPF + .NET 8</p>
+                </div>
+                <div class="floating-card">
+                    <div class="card-icon">📱</div>
+                    <h3>Mobile Apps</h3>
+                    <p>Flutter + Firebase</p>
+                </div>
+                <div class="floating-card">
+                    <div class="card-icon">🌐</div>
+                    <h3>Web Apps</h3>
+                    <p>React + Laravel</p>
+                </div>
+                <div class="floating-card">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Backend APIs</h3>
+                    <p>.NET + Node.js</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section skills" id="skills">
+    <div class="container">
+        <div class="section-header reveal-up">
+            <span class="section-tag" data-ar="المهارات" data-en="Skills">المهارات</span>
+            <h2 class="section-title" data-ar="تقنيات <span class='accent'>أتقنها</span>" data-en="Technologies I <span class='accent'>Master</span>">تقنيات <span class="accent">أتقنها</span></h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-category reveal-up" style="--delay: 0.1s">
+                <h3 class="skill-cat-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    Frontend
+                </h3>
+                <div class="skill-items">
+                    <div class="skill-item">
+                        <span class="skill-name">React / TypeScript</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">HTML / CSS / Tailwind</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">JavaScript / Next.js</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">UI/UX Design (Figma)</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-category reveal-up" style="--delay: 0.2s">
+                <h3 class="skill-cat-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h6"/></svg>
+                    Backend
+                </h3>
+                <div class="skill-items">
+                    <div class="skill-item">
+                        <span class="skill-name">C# / .NET 8</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="94"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Python / Django / FastAPI</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="87"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">PHP / Laravel</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Node.js / Express</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-category reveal-up" style="--delay: 0.3s">
+                <h3 class="skill-cat-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    Mobile
+                </h3>
+                <div class="skill-items">
+                    <div class="skill-item">
+                        <span class="skill-name">Flutter / Dart</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="91"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Java / Kotlin</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Firebase</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Google Maps API</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="84"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-category reveal-up" style="--delay: 0.4s">
+                <h3 class="skill-cat-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                    Database & DevOps
+                </h3>
+                <div class="skill-items">
+                    <div class="skill-item">
+                        <span class="skill-name">PostgreSQL</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="93"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">EF Core / SQL Server</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Docker / CI/CD</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">n8n / Automation</span>
+                        <div class="skill-bar"><div class="skill-fill" data-width="86"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section projects" id="projects">
+    <div class="container">
+        <div class="section-header reveal-up">
+            <span class="section-tag" data-ar="المشاريع" data-en="Projects">المشاريع</span>
+            <h2 class="section-title" data-ar="أحدث <span class='accent'>أعمالي</span>" data-en="My Latest <span class='accent'>Projects</span>">أحدث <span class="accent">أعمالي</span></h2>
+        </div>
+        <div class="project-filters reveal-up">
+            <button class="filter-btn active" data-filter="all" data-ar="الكل" data-en="All">الكل</button>
+            <button class="filter-btn" data-filter="fullstack" data-ar="Full Stack" data-en="Full Stack">Full Stack</button>
+            <button class="filter-btn" data-filter="desktop" data-ar="سطح مكتبية" data-en="Desktop">سطح مكتبية</button>
+            <button class="filter-btn" data-filter="mobile" data-ar="موبايل" data-en="Mobile">موبايل</button>
+            <button class="filter-btn" data-filter="saas" data-ar="SaaS" data-en="SaaS">SaaS</button>
+            <button class="filter-btn" data-filter="automation" data-ar="أتمتة" data-en="Automation">أتمتة</button>
+        </div>
+        <div class="projects-grid">
+
+            <div class="project-card reveal-up" data-category="saas" style="--delay: 0.1s">
+                <div class="project-glow"></div>
+                <div class="project-header">
+                    <div class="project-icon">🏫</div>
+                    <div class="project-links">
+                        <span class="project-badge badge-high">SaaS</span>
+                    </div>
+                </div>
+                <h3 class="project-title">School-SaaS (Madrasati)</h3>
+                <p class="project-desc" data-ar="منصة SaaS متعددة المستأجرين لإدارة المدارس. تشمل إدارة الطلاب والمعلمين والحضور والدرجات والفواتير مع 160 اختبار ناجح." data-en="Multi-tenant SaaS platform for school management. Includes student, teacher, attendance, grades, and billing management with 160 passing tests.">
+                    منصة SaaS متعددة المستأجرين لإدارة المدارس. تشمل إدارة الطلاب والمعلمين والحضور والدرجات والفواتير مع 160 اختبار ناجح.
+                </p>
+                <div class="project-tech">
+                    <span>Laravel 12</span>
+                    <span>React 19</span>
+                    <span>PostgreSQL</span>
+                    <span>Sanctum</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><strong>160</strong> <span data-ar="اختبار" data-en="Tests">اختبار</span></div>
+                    <div class="metric"><strong>9</strong> <span data-ar="مراحل" data-en="Phases">مراحل</span></div>
+                    <div class="metric"><strong>RTL</strong> <span data-ar="عربي" data-en="Arabic">عربي</span></div>
+                </div>
+            </div>
+
+            <div class="project-card reveal-up" data-category="desktop" style="--delay: 0.2s">
+                <div class="project-glow"></div>
+                <div class="project-header">
+                    <div class="project-icon">🔧</div>
+                    <div class="project-links">
+                        <span class="project-badge badge-high">Enterprise</span>
+                    </div>
+                </div>
+                <h3 class="project-title">Warinity - Workshop System</h3>
+                <p class="project-desc" data-ar="نظام إدارة ورش عمل متكامل للسيارات. يشمل 22 جدول بيانات و48 صلاحية مستخدم وstate machine بـ11 حالة مع تقارير PDF." data-en="Complete automotive workshop management system. Includes 22 database tables, 48 user permissions, 11-state machine, and PDF reports.">
+                    نظام إدارة ورش عمل متكامل للسيارات. يشمل 22 جدول بيانات و48 صلاحية مستخدم وstate machine بـ11 حالة مع تقارير PDF.
+                </p>
+                <div class="project-tech">
+                    <span>C# WPF</span>
+                    <span>.NET 8</span>
+                    <span>PostgreSQL</span>
+                    <span>EF Core</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><strong>22</strong> <span data-ar="جدول" data-en="Tables">جدول</span></div>
+                    <div class="metric"><strong>48</strong> <span data-ar="صلاحية" data-en="Permissions">صلاحية</span></div>
+                    <div class="metric"><strong>PDF</strong> <span data-ar="تقارير" data-en="Reports">تقارير</span></div>
+                </div>
+            </div>
+
+            <div class="project-card reveal-up" data-category="fullstack" style="--delay: 0.3s">
+                <div class="project-glow"></div>
+                <div class="project-header">
+                    <div class="project-icon">🏗️</div>
+                    <div class="project-links">
+                        <span class="project-badge badge-high">Full Stack</span>
+                    </div>
+                </div>
+                <h3 class="project-title">Tehama CAT Workshop</h3>
+                <p class="project-desc" data-ar="نظام إدارة ورشة كاتربيلر عبر 5 فروع يمنية. لوحة تحكم KPI مع إصدار فواتير PDF وتتبع الحضور ودعم ثنائي اللغة." data-en="Caterpillar workshop management across 5 Yemeni branches. KPI dashboard with PDF invoicing, attendance tracking, and bilingual support.">
+                    نظام إدارة ورشة كاتربيلر عبر 5 فروع يمنية. لوحة تحكم KPI مع إصدار فواتير PDF وتتبع الحضور ودعم ثنائي اللغة.
+                </p>
+                <div class="project-tech">
+                    <span>React</span>
+                    <span>TypeScript</span>
+                    <span>Express.js</span>
+                    <span>PostgreSQL</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><strong>5</strong> <span data-ar="فروع" data-en="Branches">فروع</span></div>
+                    <div class="metric"><strong>AR/EN</strong> <span data-ar="لغة" data-en="Language">لغة</span></div>
+                    <div class="metric"><strong>Dark</strong> <span data-ar="وضع" data-en="Mode">وضع</span></div>
+                </div>
+            </div>
+
+            <div class="project-card reveal-up" data-category="fullstack" style="--delay: 0.4s">
+                <div class="project-glow"></div>
+                <div class="project-header">
+                    <div class="project-icon">🏦</div>
+                    <div class="project-links">
+                        <span class="project-badge badge-high">Fintech</span>
+                    </div>
+                </div>
+                <h3 class="project-title">Sanad - Banking Platform</h3>
+                <p class="project-desc" data-ar="منصة مالية مبتكرة مع ledger مزدوج غير قابل للتغيير وstate machine للمحفظة وsystem audit مسلسل بالـ hash. تغطية اختبار 98.6%." data-en="Innovative financial platform with immutable double-entry ledger, wallet state machine, and hash-chained audit system. 98.6% test coverage.">
+                    منصة مالية مبتكرة مع ledger مزدوج غير قابل للتغيير وstate machine للمحفظة وsystem audit مسلسل بالـ hash. تغطية اختبار 98.6%.
+                </p>
+                <div class="project-tech">
+                    <span>.NET 8</span>
+                    <span>React</span>
+                    <span>TypeScript</span>
+                    <span>PostgreSQL</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><strong>98.6%</strong> <span data-ar="تغطية" data-en="Coverage">تغطية</span></div>
+                    <div class="metric"><strong>118</strong> <span data-ar="اختبار" data-en="Tests">اختبار</span></div>
+                    <div class="metric"><strong>9</strong> ADR</div>
+                </div>
+            </div>
+
+            <div class="project-card reveal-up" data-category="mobile" style="--delay: 0.5s">
+                <div class="project-glow"></div>
+                <div class="project-header">
+                    <div class="project-icon">📦</div>
+                    <div class="project-links">
+                        <span class="project-badge badge-high">Mobile</span>
+                    </div>
+                </div>
+                <h3 class="project-title">Sheel Basseet - Shipping</h3>
+                <p class="project-desc" data-ar="تطبيق شحن متكامل للينومان-السعودية. يتتبع الشحنات بـ Google Maps مع وضع السائق ولوحة تحكم الإدارة." data-en="Complete shipping app for Yemen-Saudi Arabia. Tracks shipments with Google Maps, driver mode, and admin dashboard.">
+                    تطبيق شحن متكامل للينومان-السعودية. يتتبع الشحنات بـ Google Maps مع وضع السائق ولوحة تحكم الإدارة.
+                </p>
+                <div class="project-tech">
+                    <span>Flutter</span>
+                    <span>Firebase</span>
+                    <span>Google Maps</span>
+                    <span>Dart</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><strong>6</strong> <span data-ar="منصات" data-en="Platforms">منصات</span></div>
+                    <div class="metric"><strong>Maps</strong> <span data-ar="تتبع" data-en="Tracking">تتبع</span></div>
+                    <div class="metric"><strong>OTP</strong> <span data-ar="تسجيل" data-en="Login">تسجيل</span></div>
+                </div>
+            </div>
+
+            <div class="project-card reveal-up" data-category="desktop" style="--delay: 0.6s">
+                <div class="project-glow"></div>
+                <div class="project-header">
+                    <div class="project-icon">💰</div>
+                    <div class="project-links">
+                        <span class="project-badge badge-high">Production</span>
+                    </div>
+                </div>
+                <h3 class="project-title">Payroll & HR System</h3>
+                <p class="project-desc" data-ar="نظام رواتب وإدارة بشرية مع أجهزة البصمة ZKTeco و5 إصدارات رواتب شهرية و25+ لقطة شاشة." data-en="Payroll and HR management system with ZKTeco biometric devices, 5 monthly payroll versions, and 25+ screenshots.">
+                    نظام رواتب وإدارة بشرية مع أجهزة البصمة ZKTeco و5 إصدارات رواتب شهرية و25+ لقطة شاشة.
+                </p>
+                <div class="project-tech">
+                    <span>C# WPF</span>
+                    <span>ASP.NET Core</span>
+                    <span>PostgreSQL</span>
+                    <span>ZKTeco</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><strong>25+</strong> <span data-ar="لقطة" data-en="Screenshots">لقطة</span></div>
+                    <div class="metric"><strong>4</strong> <span data-ar="فروع" data-en="Branches">فروع</span></div>
+                    <div class="metric"><strong>Bio</strong> <span data-ar="بصمة" data-en="Biometric">بصمة</span></div>
+                </div>
+            </div>
+
+            <div class="project-card reveal-up" data-category="fullstack" style="--delay: 0.7s">
+                <div class="project-glow"></div>
+                <div class="project-header">
+                    <div class="project-icon">🎫</div>
+                    <div class="project-links">
+                        <span class="project-badge badge-mid">Multi-Tech</span>
+                    </div>
+                </div>
+                <h3 class="project-title">IT Ticket System</h3>
+                <p class="project-desc" data-ar="نظام تذاكر دعم فني لـ 60+ جهاز عبر 5 فروع. Laravel + WPF + n8n + Telegram مع إشعارات فورية." data-en="IT support ticket system for 60+ devices across 5 branches. Laravel + WPF + n8n + Telegram with instant notifications.">
+                    نظام تذاكر دعم فني لـ 60+ جهاز عبر 5 فروع. Laravel + WPF + n8n + Telegram مع إشعارات فورية.
+                </p>
+                <div class="project-tech">
+                    <span>Laravel</span>
+                    <span>WPF</span>
+                    <span>n8n</span>
+                    <span>Telegram</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><strong>60+</strong> <span data-ar="جهاز" data-en="Devices">جهاز</span></div>
+                    <div class="metric"><strong>5</strong> <span data-ar="فروع" data-en="Branches">فروع</span></div>
+                    <div class="metric"><strong>TG</strong> <span data-ar="بوت" data-en="Bot">بوت</span></div>
+                </div>
+            </div>
+
+            <div class="project-card reveal-up" data-category="automation" style="--delay: 0.8s">
+                <div class="project-glow"></div>
+                <div class="project-header">
+                    <div class="project-icon">🤖</div>
+                    <div class="project-links">
+                        <span class="project-badge badge-mid">AI + n8n</span>
+                    </div>
+                </div>
+                <h3 class="project-title">Pharmacy Invoice Automation</h3>
+                <p class="project-desc" data-ar="أتمتة قراءة فواتير الصيدليات بالذكاء الاصطناعي. Gemini AI لاستخراج البيانات وGoogle Sheets وTelegram." data-en="AI-powered pharmacy invoice automation. Gemini AI for data extraction, Google Sheets integration, and Telegram alerts.">
+                    أتمتة قراءة فواتير الصيدليات بالذكاء الاصطناعي. Gemini AI لاستخراج البيانات وGoogle Sheets وTelegram.
+                </p>
+                <div class="project-tech">
+                    <span>n8n</span>
+                    <span>Gemini AI</span>
+                    <span>Docker</span>
+                    <span>IMAP</span>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric"><strong>AI</strong> OCR</div>
+                    <div class="metric"><strong>2min</strong> <span data-ar="دورة" data-en="Cycle">دورة</span></div>
+                    <div class="metric"><strong>Docker</strong></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section contact" id="contact">
+    <div class="container">
+        <div class="section-header reveal-up">
+            <span class="section-tag" data-ar="تواصل" data-en="Contact">تواصل</span>
+            <h2 class="section-title" data-ar="لنبدأ <span class='accent'>مشروعك</span>" data-en="Let's Start <span class='accent'>Your Project</span>">لنبدأ <span class="accent">مشروعك</span></h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info reveal-up" style="--delay: 0.1s">
+                <p class="contact-desc" data-ar="هل لديك مشروع تريد تحويله إلى واقع؟ أو تبحث عن مطور ملتزم ينضم لفريقك؟ لا تتردد في التواصل معي." data-en="Do you have a project you want to turn into reality? Or looking for a dedicated developer to join your team? Don't hesitate to contact me.">
+                    هل لديك مشروع تريد تحويله إلى واقع؟ أو تبحث عن مطور ملتزم ينضم لفريقك؟ لا تتردد في التواصل معي.
+                </p>
+                <div class="contact-methods">
+                    <a href="mailto:moradborgi164@gmail.com" class="contact-method">
+                        <div class="method-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <div>
+                            <span class="method-label" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</span>
+                            <span class="method-value">moradborgi164@gmail.com</span>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/morad-hamed-borgi-740734260/" class="contact-method" target="_blank">
+                        <div class="method-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </div>
+                        <div>
+                            <span class="method-label">LinkedIn</span>
+                            <span class="method-value">linkedin.com/in/morad-hamed-borgi</span>
+                        </div>
+                    </a>
+                    <a href="https://upwork.com" class="contact-method" target="_blank">
+                        <div class="method-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.096 8.024c-1.083 0-2.067.407-2.814 1.075-.308-.89-1.017-1.637-1.935-2.082C12.825 6.338 11.197 6 9.5 6 6.215 6 3.5 8.239 3.5 11.5c0 1.672.747 3.164 1.93 4.177.32-1.31 1.192-2.45 2.37-3.228C9.28 11.395 10.81 10.875 12.5 10.875c1.438 0 2.742.388 3.844 1.048.388-1.324 1.41-2.326 2.658-2.756C19.238 8.642 19.167 8.024 19.096 8.024zM6.5 14.5c0-1.933 2.093-3.5 4.5-3.5 1.92 0 3.5.95 3.5 2.5s-1.58 2.5-3.5 2.5c-2.407 0-4.5-1.567-4.5-3.5zM14.5 19.5c-1.133 0-2.167-.47-2.833-1.227-.185 1.177-.977 2.227-2.167 2.227-1.21 0-2-1.05-2-2.5 0-3.13 3.134-5 5.5-5 2.5 0 4.5 1.567 4.5 4S16.5 19.5 14.5 19.5z"/></svg>
+                        </div>
+                        <div>
+                            <span class="method-label">Upwork</span>
+                            <span class="method-value">upwork.com/freelancers/morad-borgi</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <form class="contact-form reveal-up" style="--delay: 0.2s" id="contactForm">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder=" " required>
+                    <label for="name" data-ar="الاسم" data-en="Name">الاسم</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder=" " required>
+                    <label for="email" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="subject" placeholder=" ">
+                    <label for="subject" data-ar="الموضوع" data-en="Subject">الموضوع</label>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" rows="5" placeholder=" " required></textarea>
+                    <label for="message" data-ar="رسالتك" data-en="Your Message">رسالتك</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <span data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">murad<span class="accent">.</span></div>
+            <p class="footer-text" data-ar="صُنع بكل قلب بواسطة مراد" data-en="Made with passion by Murad">صُنع بكل قلب بواسطة مراد</p>
+            <div class="footer-links">
+                <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+                <a href="#about" data-ar="عني" data-en="About">عني</a>
+                <a href="#skills" data-ar="المهارات" data-en="Skills">المهارات</a>
+                <a href="#projects" data-ar="المشاريع" data-en="Projects">المشاريع</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="scroll-top" id="scrollTop">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
