@@ -97,12 +97,11 @@ function initCanvas() {
 // ── Typing Effect ──
 function initTyping() {
     const roles = [
-        'Full Stack Developer',
-        'مطور ويب متكامل',
-        'Flutter Developer',
-        'UI/UX Designer',
-        'مطور تطبيقات موبايل',
+        'Software Developer',
+        'مطور برمجيات',
         '.NET Developer',
+        'Kotlin / Android Developer',
+        'n8n Automation',
         'Laravel Developer'
     ];
     const el = $('#typedText');
